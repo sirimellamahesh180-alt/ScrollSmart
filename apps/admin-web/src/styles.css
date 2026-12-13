@@ -1,0 +1,62 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap");
+
+:root{font-family:"DM Sans",sans-serif;color:#1c2b43;background:#f5f8fc;font-synthesis:none;text-rendering:optimizeLegibility;font-weight:400;--navy:#123b78;--blue:#1769d2}
+*{box-sizing:border-box}
+body{margin:0;min-width:320px;min-height:100vh}
+.admin-layout{min-height:100vh}
+.sidebar{position:fixed;inset:0 auto 0 0;width:250px;background:#fff;border-right:1px solid #e8eef6;padding:24px 17px;display:flex;flex-direction:column}
+.brand{display:flex;gap:11px;align-items:center;color:var(--navy);font:800 18px Manrope,sans-serif;text-decoration:none;letter-spacing:-.5px;padding:0 7px 30px}
+.brand>span:last-child>span{color:var(--blue)}
+.brand small{display:block;color:#8090a5;font:700 8px "DM Sans",sans-serif;letter-spacing:1.4px;margin-top:3px}
+.brand-icon{width:37px;height:37px;border-radius:11px;display:grid;place-items:center;background:#eaf3ff;color:var(--blue)}
+.workspace-label{font-size:9px;font-weight:700;color:#9aa7b8;letter-spacing:1.4px;padding:0 10px 10px}
+.side-nav{display:grid;gap:4px}
+.side-link{height:43px;border-radius:9px;padding:0 11px;display:flex;align-items:center;gap:12px;font-size:13px;font-weight:600;color:#687991;text-decoration:none}
+.side-link.selected{background:#eaf3ff;color:var(--blue)}
+.sidebar-bottom{margin-top:auto}
+.role-card{display:flex;align-items:center;gap:10px;padding:12px 10px;border:1px solid #e8eef6;border-radius:11px;color:#8090a5}
+.role-card strong,.role-card small{display:block}
+.role-card strong{font-size:11px;color:#31445e}
+.role-card small{font-size:10px;margin-top:3px}
+.logout-button{border:0;background:transparent;color:var(--blue);font:600 10px "DM Sans",sans-serif;padding:9px 10px;cursor:pointer}
+.session-error{font-size:10px;color:#a84141;line-height:1.45;padding:0 9px}
+.dashboard{max-width:1140px;margin-left:250px;padding:36px 42px}
+.header{display:flex;justify-content:space-between;align-items:center;margin-bottom:27px}
+.crumb{font-size:9px;color:#8291a5;letter-spacing:1.3px;font-weight:700;margin:0 0 7px}
+.crumb span{padding:0 7px;color:#bdc7d4}
+h1,h2{font-family:Manrope,sans-serif;letter-spacing:-.5px}
+.header h1{font-size:25px;margin:0}
+.icon-button{width:39px;height:39px;border:1px solid #e5ecf5;border-radius:10px;background:white;color:#6b7b90;display:grid;place-items:center}
+.icon-button:disabled{opacity:.55}
+.welcome-card{padding:30px 34px;border-radius:16px;background:linear-gradient(110deg,#123b78,#1769d2);color:white;display:flex;justify-content:space-between;align-items:center;min-height:193px;position:relative;overflow:hidden}
+.welcome-card:after{content:"";position:absolute;width:300px;height:300px;border:45px solid #ffffff0b;border-radius:50%;right:7%;top:-80px}
+.welcome-card>div{position:relative;z-index:1}
+.eyebrow{font-size:9px;font-weight:700;letter-spacing:1.5px;color:#c5dcfa;margin:0 0 12px}
+.welcome-card h2{font-size:22px;margin:0 0 8px}
+.welcome-card p:last-child{font-size:12px;color:#d6e5f7;margin:0;max-width:480px;line-height:1.6}
+.welcome-symbol{margin-right:50px;color:#ffffffc7}
+.panel{margin-top:20px;padding:22px 24px;border:1px solid #e7edf5;border-radius:14px;background:#fff;display:flex;gap:15px;align-items:flex-start;box-shadow:0 4px 16px #16386507}
+.panel-icon{width:39px;height:39px;border-radius:11px;display:grid;place-items:center;background:#fff5df;color:#a27724;flex:none}
+.panel h2{font-size:15px;margin:1px 0 6px}
+.panel p{font-size:12px;line-height:1.6;color:#78879a;margin:0}
+.footnote{font-size:10px;color:#8d9aac;margin-top:16px}
+.login-shell{min-height:calc(100vh - 72px);display:grid;place-items:center}
+.login-card{width:min(440px,100%);background:#fff;border:1px solid #e7edf5;border-radius:16px;padding:30px;box-shadow:0 10px 36px #1638650a}
+.back-link{font-size:12px;color:var(--blue);font-weight:700;text-decoration:none}
+.login-card .eyebrow{margin-top:27px;color:#7a8ea8}
+.login-card h1{font-size:23px;margin:0 0 8px}
+.login-copy,.sent-to{font-size:12px;color:#74839a;line-height:1.55}
+.login-card form{display:grid;gap:10px;margin-top:22px}
+.login-card label{font-size:12px;font-weight:700;color:#354b67}
+.login-card input{height:44px;border:1px solid #dfe7f1;border-radius:9px;padding:0 11px;font:inherit}
+.login-card form>button{height:42px;border:0;border-radius:9px;background:var(--blue);color:#fff;font:700 12px "DM Sans",sans-serif;cursor:pointer;margin-top:6px}
+.login-card form>button:disabled{opacity:.55;cursor:not-allowed}
+.login-card form>.secondary-button{color:var(--blue);background:transparent;margin-top:0}
+.field-error,.error-message{font-size:11px;color:#af3e3e}
+.error-message{margin:15px 0 0}
+.login-footnote{font-size:10px;color:#8d9aac;line-height:1.5;margin:20px 0 0}
+.unavailable-page{margin-top:20px;padding:27px;border:1px solid #e7edf5;border-radius:14px;background:#fff}
+.unavailable-page h1{font-size:23px;margin:0 0 8px}
+.unavailable-page p:not(.crumb){font-size:12px;color:#78879a;line-height:1.6}
+@media(max-width:800px){.sidebar{width:68px;padding:20px 10px}.brand{justify-content:center;padding:0 0 32px}.brand>span:last-child,.workspace-label,.side-link span,.sidebar-bottom{display:none}.side-link{justify-content:center;padding:0}.dashboard{margin-left:68px;padding:28px 22px}}
+@media(max-width:520px){.sidebar{width:55px;padding:17px 6px}.brand-icon{width:34px;height:34px}.dashboard{margin-left:55px;padding:24px 15px}.header h1{font-size:20px}.welcome-card{padding:24px 20px}.welcome-card h2{font-size:19px}.welcome-symbol{position:absolute;right:-20px;bottom:10px;opacity:.35}.panel{padding:18px 16px}}

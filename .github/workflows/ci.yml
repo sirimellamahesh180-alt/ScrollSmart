@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+
+  android:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        app: [student, admin]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: android-actions/setup-android@v3
+      - run: npm ci
+      - if: matrix.app == 'student'
+        run: npm run build --workspace @scrollsmart/student
+      - if: matrix.app == 'admin'
+        run: npm run build --workspace @scrollsmart/admin-web
+      - run: npm run android:sync --workspace @scrollsmart/${{ matrix.app }}
+      - run: ./gradlew assembleDebug --no-daemon
+        working-directory: apps/${{ matrix.app }}/android

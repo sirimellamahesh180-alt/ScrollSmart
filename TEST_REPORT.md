@@ -22,13 +22,20 @@
 - **PASS** — `npm audit --audit-level=moderate` — no known dependency vulnerabilities at the time checked.
 - **BLOCKED** — Android APK/AAB compilation: Android SDK/adb/sdkmanager were unavailable. CI Android compilation is configured but has not run.
 - **BLOCKED** — Firebase/provider deployment and end-to-end testing: project credentials, merchant access, verified email sender, and Gemini secret are unavailable.
+- **PASS** — `npm ci --ignore-scripts` restored workspace dependencies; `npm run typecheck` passed for student, admin-web, and Functions.
+- **PASS** — `npm test` passed 9 unit tests across OTP, role boundaries, and shared validation.
+- **PASS** — `npm run build` passed for student web, admin web, and Functions.
+- **PASS** — Collection rules, Storage rules, and composite indexes were expanded for the required collections.
+- **BLOCKED** — `npm run test:rules --workspace @scrollsmart/functions` requires Firebase emulator download/runtime and a local emulator session.
+- **BLOCKED** — Emulator execution attempted; Firebase CLI could not download `cloud-firestore-emulator-v1.22.0.jar` because the environment returned HTTP 403 through DNS monitoring.
+- **BLOCKED** — Android SDK/adb/sdkmanager unavailable; no APK/AAB generated.
 
 ## Remaining phases
 
-- **Phase 3 — NOT IMPLEMENTED:** Course catalogue, enrollments, lessons, progress, quizzes, exams, and certificates.
-- **Phase 4 — PARTIAL:** Responsive admin dashboard/login shell and server-verified role session are present; student operations, content management, reporting, moderation, support, and admin mutations are not implemented.
-- **Phase 5 — BLOCKED / NOT IMPLEMENTED:** Razorpay, Google Play Billing, subscriptions, refunds, provider-verified bank changes, and Super Admin bank-change notifications need provider accounts and trusted operations.
-- **Phase 6 — NOT IMPLEMENTED:** Gemini tutor and FCM notification delivery.
+- **Phase 3 — PARTIAL:** Course catalogue, enrollment, progress, and server-side exam/certificate modules exist; video playback and certificate PDF generation remain pending.
+- **Phase 4 — PARTIAL:** Responsive admin dashboard/login shell and course/settlement student/support/tutor screens are present; live records, remaining management screens, and reporting need credentials/data.
+- **Phase 5 — BLOCKED / PARTIAL:** Razorpay and Google Play backend modules exist, but live merchant/service-account verification is unavailable. Refund/coupon backend slices exist; provider refund execution is blocked.
+- **Phase 6 — PARTIAL:** Gemini tutor and FCM/device-token modules exist; live delivery requires secrets/project configuration.
 - **Phase 7 — PARTIAL:** Web and Functions builds/tests pass; Android source exists; source ZIP was created and integrity-checked. Native compilation, Firebase security-rule emulator tests, deployment, and release signing remain pending.
 
 No unimplemented integration is represented as connected or passing.

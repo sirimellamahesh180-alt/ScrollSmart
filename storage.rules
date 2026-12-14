@@ -1,7 +1,36 @@
 rules_version = '2';
 service firebase.storage {
   match /b/{bucket}/o {
-    // Upload/download access remains closed until validated per-feature policies are added.
+    function signedIn() {
+      return request.auth != null;
+    }
+    function activeAdmin() {
+      return signedIn()
+        && firestore.exists(/databases/(default)/documents/adminUsers/$(request.auth.uid));
+    }
+    match /student-profile/{uid}/{fileName} {
+      allow read: if signedIn() && (request.auth.uid == uid || activeAdmin());
+      allow write: if signedIn()
+        && request.auth.uid == uid
+        && request.resource.size < 5 * 1024 * 1024
+        && request.resource.contentType.matches('image/(jpeg|png|webp)');
+    }
+    match /course-media/{courseId}/{fileName} {
+      allow read: if true;
+      allow write: if activeAdmin()
+        && request.resource.size < 500 * 1024 * 1024
+        && (request.resource.contentType.matches('video/.+') || request.resource.contentType.matches('image/.+'));
+    }
+    match /certificates/{uid}/{fileName} {
+      allow read: if signedIn() && (request.auth.uid == uid || activeAdmin());
+      allow write: if activeAdmin() && request.resource.contentType == 'application/pdf';
+    }
+    match /support/{uid}/{fileName} {
+      allow read: if signedIn() && (request.auth.uid == uid || activeAdmin());
+      allow write: if signedIn()
+        && request.auth.uid == uid
+        && request.resource.size < 10 * 1024 * 1024;
+    }
     match /{path=**} {
       allow read, write: if false;
     }

@@ -211,3 +211,20 @@ export const getAdminSession = onCall({ enforceAppCheck: true }, async (request)
 
   return requireAdminIdentity(uid);
 });
+
+export * from "./admin/provisioning.js";
+export * from "./users/profile.js";
+export * from "./courses/catalogue.js";
+export * from "./enrollments/enrollment.js";
+export * from "./progress/progress.js";
+export * from "./exams/exams.js";
+export * from "./certificates/certificates.js";
+export * from "./payments/razorpay.js";
+export * from "./payments/googlePlay.js";
+export * from "./refunds/refunds.js";
+export * from "./coupons/coupons.js";
+export * from "./settlement/bankChange.js";
+export * from "./notifications/notifications.js";
+export * from "./support/support.js";
+export * from "./community/community.js";
+export * from "./ai-tutor/tutor.js";

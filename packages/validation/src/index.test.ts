@@ -1,5 +1,16 @@
 import { describe, expect, it } from "vitest";
-import { bankChangeSchema, emailOtpRequestSchema, emailOtpVerificationSchema } from "./index";
+import {
+  aiTutorSchema,
+  bankChangeSchema,
+  couponSchema,
+  courseSchema,
+  emailOtpRequestSchema,
+  emailOtpVerificationSchema,
+  examSubmissionSchema,
+  progressSchema,
+  refundRequestSchema,
+  supportTicketSchema,
+} from "./index";
 
 describe("shared request validation", () => {
   it("accepts an email and six-digit OTP but rejects malformed codes", () => {
@@ -19,5 +30,32 @@ describe("shared request validation", () => {
       accountNumber: "12",
       ifsc: "invalid",
     }).success).toBe(false);
+  });
+
+  it("validates course, progress, exam, refund, coupon, support, and tutor requests", () => {
+    expect(courseSchema.safeParse({
+      title: "JavaScript Foundations",
+      description: "Learn JavaScript from the fundamentals.",
+      category: "Programming",
+      priceInPaise: 24900,
+      isPaid: true,
+      status: "published",
+    }).success).toBe(true);
+    expect(progressSchema.safeParse({
+      courseId: "course-1",
+      lessonId: "lesson-1",
+      positionSeconds: 20,
+      durationSeconds: 100,
+      completed: false,
+    }).success).toBe(true);
+    expect(examSubmissionSchema.safeParse({
+      examId: "exam-1",
+      attemptId: "attempt-1",
+      answers: { "q1": 1 },
+    }).success).toBe(true);
+    expect(refundRequestSchema.safeParse({ paymentId: "pay-1", reason: "The course was not as described." }).success).toBe(true);
+    expect(couponSchema.safeParse({ code: "SAVE20", discountPercent: 20, maxUses: 100 }).success).toBe(true);
+    expect(supportTicketSchema.safeParse({ subject: "Payment help", message: "I need help checking my payment." }).success).toBe(true);
+    expect(aiTutorSchema.safeParse({ message: "Explain variables" }).success).toBe(true);
   });
 });

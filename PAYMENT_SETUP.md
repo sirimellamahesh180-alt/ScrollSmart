@@ -1,6 +1,6 @@
 # Payment setup
 
-Razorpay credentials and a merchant account were not supplied. No payment orders, subscriptions, refunds, settlement-account operations, or payment status mutations are implemented or represented as working.
+Razorpay order creation, signature verification, and webhook handling are implemented. Live orders remain blocked until a merchant account and Firebase secrets are configured.
 
 Before implementation/testing:
 
@@ -11,4 +11,4 @@ Before implementation/testing:
 5. Confirm current Google Play Billing policy applicability for digital subscriptions and use the required billing flow for Play-distributed Android apps.
 6. Confirm whether settlement bank changes are available through an authorized API. If not, require a documented merchant-console workflow; never claim an update succeeded before provider confirmation.
 
-Payment and bank-change workflows are blocked on provider account access and trusted function implementation.
+Payment and bank-change live verification are blocked on provider account access. The Razorpay and Google Play backend modules are not represented as production-verified.

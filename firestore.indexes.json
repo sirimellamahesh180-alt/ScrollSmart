@@ -1,4 +1,14 @@
 {
-  "indexes": [],
+  "indexes": [
+    {"collectionGroup":"courses","queryScope":"COLLECTION","fields":[{"fieldPath":"status","order":"ASCENDING"},{"fieldPath":"category","order":"ASCENDING"},{"fieldPath":"title","order":"ASCENDING"}]},
+    {"collectionGroup":"lessons","queryScope":"COLLECTION","fields":[{"fieldPath":"courseId","order":"ASCENDING"},{"fieldPath":"order","order":"ASCENDING"}]},
+    {"collectionGroup":"learningProgress","queryScope":"COLLECTION","fields":[{"fieldPath":"uid","order":"ASCENDING"},{"fieldPath":"courseId","order":"ASCENDING"},{"fieldPath":"updatedAt","order":"DESCENDING"}]},
+    {"collectionGroup":"examAttempts","queryScope":"COLLECTION","fields":[{"fieldPath":"uid","order":"ASCENDING"},{"fieldPath":"examId","order":"ASCENDING"},{"fieldPath":"startedAt","order":"DESCENDING"}]},
+    {"collectionGroup":"payments","queryScope":"COLLECTION","fields":[{"fieldPath":"uid","order":"ASCENDING"},{"fieldPath":"createdAt","order":"DESCENDING"}]},
+    {"collectionGroup":"supportTickets","queryScope":"COLLECTION","fields":[{"fieldPath":"status","order":"ASCENDING"},{"fieldPath":"createdAt","order":"DESCENDING"}]},
+    {"collectionGroup":"communityPosts","queryScope":"COLLECTION","fields":[{"fieldPath":"courseId","order":"ASCENDING"},{"fieldPath":"status","order":"ASCENDING"},{"fieldPath":"createdAt","order":"DESCENDING"}]},
+    {"collectionGroup":"notifications","queryScope":"COLLECTION","fields":[{"fieldPath":"uid","order":"ASCENDING"},{"fieldPath":"createdAt","order":"DESCENDING"}]},
+    {"collectionGroup":"auditLogs","queryScope":"COLLECTION","fields":[{"fieldPath":"actorUid","order":"ASCENDING"},{"fieldPath":"createdAt","order":"DESCENDING"}]}
+  ],
   "fieldOverrides": []
 }

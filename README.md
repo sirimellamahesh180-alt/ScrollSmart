@@ -2,7 +2,7 @@
 
 **Scroll • Learn • Win** — an education platform by Mahesh sirimella, Web and App Developer.
 
-This repository contains the first implementation slices for the ScrollSmart student app, role-separated admin experiences, Firebase backend, and Android packaging. The student and admin web apps build independently. External services are intentionally **not configured**: no Firebase project, provider credential, or production dataset is included.
+This repository contains implementation slices for the ScrollSmart student app, role-separated admin experiences, Firebase backend, and Android packaging. The student and admin web apps build independently. External services are intentionally **not configured**: no Firebase project, provider credential, or production dataset is included.
 
 ## Repository layout
 

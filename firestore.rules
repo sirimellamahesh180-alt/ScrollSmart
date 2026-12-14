@@ -1,7 +1,131 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Access remains closed until collection-specific authorization is implemented and tested.
+    function signedIn() {
+      return request.auth != null;
+    }
+    function isOwner(uid) {
+      return signedIn() && request.auth.uid == uid;
+    }
+    function adminRecord() {
+      return get(/databases/$(database)/documents/adminUsers/$(request.auth.uid));
+    }
+    function isActiveAdmin() {
+      return signedIn()
+        && exists(/databases/$(database)/documents/adminUsers/$(request.auth.uid))
+        && adminRecord().data.active == true
+        && (adminRecord().data.role == "manager" || adminRecord().data.role == "superAdmin");
+    }
+    function isSuperAdmin() {
+      return isActiveAdmin() && adminRecord().data.role == "superAdmin";
+    }
+    function validUserProfile() {
+      return request.resource.data.keys().hasOnly(["uid", "email", "displayName", "phone", "photoUrl", "status", "createdAt", "updatedAt"])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.status == "active";
+    }
+
+    match /users/{uid} {
+      allow read: if isOwner(uid) || isActiveAdmin();
+      allow create, update: if isOwner(uid) && validUserProfile();
+      allow delete: if isSuperAdmin();
+    }
+    match /adminUsers/{uid} {
+      allow read: if isOwner(uid) || isSuperAdmin();
+      allow create, update, delete: if false;
+    }
+    match /courses/{courseId} {
+      allow read: if resource.data.status == "published" || isActiveAdmin();
+      allow create, update, delete: if isActiveAdmin();
+    }
+    match /courseModules/{moduleId} {
+      allow read: if isActiveAdmin();
+      allow create, update, delete: if isActiveAdmin();
+    }
+    match /lessons/{lessonId} {
+      allow read: if isActiveAdmin()
+        || (resource.data.isFreePreview == true && get(/databases/$(database)/documents/courses/$(resource.data.courseId)).data.status == "published")
+        || exists(/databases/$(database)/documents/enrollments/$(request.auth.uid + "_" + resource.data.courseId));
+      allow create, update, delete: if isActiveAdmin();
+    }
+    match /enrollments/{enrollmentId} {
+      allow read: if isActiveAdmin() || (signedIn() && resource.data.uid == request.auth.uid);
+      allow create, update, delete: if false;
+    }
+    match /learningProgress/{progressId} {
+      allow read: if isActiveAdmin() || (signedIn() && resource.data.uid == request.auth.uid);
+      allow create, update: if signedIn() && request.resource.data.uid == request.auth.uid;
+      allow delete: if false;
+    }
+    match /quizzes/{quizId} {
+      allow read: if isActiveAdmin();
+      allow create, update, delete: if isActiveAdmin();
+    }
+    match /questions/{questionId} {
+      allow read, write: if isActiveAdmin();
+    }
+    match /examAttempts/{attemptId} {
+      allow read: if isActiveAdmin() || (signedIn() && resource.data.uid == request.auth.uid);
+      allow create, update: if signedIn() && request.resource.data.uid == request.auth.uid;
+      allow delete: if isSuperAdmin();
+    }
+    match /certificates/{certificateId} {
+      allow read: if isActiveAdmin() || (signedIn() && resource.data.uid == request.auth.uid);
+      allow create, update, delete: if false;
+    }
+    match /subscriptions/{subscriptionId} {
+      allow read: if isActiveAdmin() || (signedIn() && resource.data.uid == request.auth.uid);
+      allow write: if false;
+    }
+    match /payments/{paymentId} {
+      allow read: if isActiveAdmin() || (signedIn() && resource.data.uid == request.auth.uid);
+      allow write: if false;
+    }
+    match /refundRequests/{refundId} {
+      allow read: if isActiveAdmin() || (signedIn() && resource.data.uid == request.auth.uid);
+      allow create: if isActiveAdmin();
+      allow update, delete: if isSuperAdmin();
+    }
+    match /coupons/{couponId} {
+      allow read: if isActiveAdmin();
+      allow write: if false;
+    }
+    match /supportTickets/{ticketId} {
+      allow read: if isActiveAdmin() || (signedIn() && resource.data.uid == request.auth.uid);
+      allow create: if signedIn() && request.resource.data.uid == request.auth.uid;
+      allow update: if isActiveAdmin();
+      allow delete: if isSuperAdmin();
+    }
+    match /communityPosts/{postId} {
+      allow read: if resource.data.status == "active" || isActiveAdmin() || (signedIn() && resource.data.uid == request.auth.uid);
+      allow create: if signedIn() && request.resource.data.uid == request.auth.uid;
+      allow update: if isActiveAdmin() || (signedIn() && resource.data.uid == request.auth.uid);
+      allow delete: if isSuperAdmin();
+    }
+    match /notifications/{notificationId} {
+      allow read: if isActiveAdmin() || (signedIn() && resource.data.uid == request.auth.uid);
+      allow create: if isActiveAdmin();
+      allow update: if signedIn() && resource.data.uid == request.auth.uid;
+      allow delete: if isSuperAdmin();
+    }
+    match /deviceTokens/{tokenId} {
+      allow read, delete: if signedIn() && resource.data.uid == request.auth.uid;
+      allow create, update: if signedIn() && request.resource.data.uid == request.auth.uid;
+    }
+    match /settlementChangeRequests/{requestId} {
+      allow read: if isActiveAdmin();
+      allow create, update, delete: if false;
+    }
+    match /auditLogs/{auditId} {
+      allow read: if isSuperAdmin();
+      allow write: if false;
+    }
+    match /authChallenges/{challengeId} {
+      allow read, write: if false;
+    }
+    match /authRateLimits/{limitId} {
+      allow read, write: if false;
+    }
     match /{document=**} {
       allow read, write: if false;
     }

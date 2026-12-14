@@ -6,6 +6,8 @@ import { useEffect, useState } from "react";
 import type { AdminIdentity } from "@scrollsmart/shared-types";
 import SignInPage from "./SignInPage";
 import { adminFirebase } from "./firebase";
+import CourseManagementPage from "./features/courses/CourseManagementPage";
+import SettlementPage from "./features/settlement/SettlementPage";
 
 const links = [
   { label: "Overview", icon: LayoutDashboard },
@@ -83,6 +85,8 @@ export default function App() {
         <Routes>
           <Route path="/login" element={<SignInPage />} />
           <Route path="/" element={<DashboardOverview admin={admin} />} />
+          <Route path="/courses" element={<CourseManagementPage />} />
+          <Route path="/settlement" element={admin ? <SettlementPage /> : <UnavailablePage />} />
           <Route path="*" element={<UnavailablePage />} />
         </Routes>
       </main>

@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import type { Course } from "@scrollsmart/shared-types";
 import { enrollInCourse, listCourses } from "./courseService";
 
@@ -47,6 +48,7 @@ export default function CourseListPage() {
             <p className="eyebrow">{course.category}</p>
             <h3>{course.title}</h3>
             <p>{course.description}</p>
+            <Link className="text-link" to={`/courses/${course.id}`}>View course <span aria-hidden="true">→</span></Link>
             <button className="button" type="button" disabled={busyId === course.id} onClick={() => void enroll(course)}>
               {busyId === course.id ? "Enrolling..." : course.isPaid ? `Enroll for ₹${course.priceInPaise / 100}` : "Enroll free"}
             </button>

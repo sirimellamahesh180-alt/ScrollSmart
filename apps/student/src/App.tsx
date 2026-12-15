@@ -5,6 +5,8 @@ import { useEffect, useState } from "react";
 import SignInPage from "./SignInPage";
 import { getFirebaseServices } from "./firebase";
 import CourseListPage from "./features/courses/CourseListPage";
+import MyLearningPage from "./features/courses/MyLearningPage";
+import CourseDetailsPage from "./features/courses/CourseDetailsPage";
 import SupportPage from "./features/support/SupportPage";
 import AITutorPage from "./features/ai-tutor/AITutorPage";
 
@@ -85,6 +87,8 @@ function App() {
           <Route path="/" element={<HomePage user={user} />} />
           <Route path="/login" element={<SignInPage />} />
           <Route path="/courses" element={<CourseListPage />} />
+          <Route path="/courses/:courseId" element={<CourseDetailsPage signedIn={Boolean(user)} />} />
+          <Route path="/my-learning" element={<MyLearningPage signedIn={Boolean(user)} />} />
           <Route path="/tutor" element={<AITutorPage />} />
           <Route path="/support" element={<SupportPage />} />
           <Route path="*" element={<section className="section"><p className="eyebrow">COMING IN A LATER PHASE</p><h1>{navigation.find((item) => item.to === window.location.pathname)?.label ?? "Learning"}</h1><p className="intro">This learning workflow is not implemented yet.</p><Link className="text-link" to="/">Return home <span aria-hidden="true">→</span></Link></section>} />

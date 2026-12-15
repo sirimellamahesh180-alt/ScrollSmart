@@ -48,8 +48,6 @@ export const progressSchema = z.object({
   courseId: z.string().min(1).max(128),
   lessonId: z.string().min(1).max(128),
   positionSeconds: z.number().min(0).max(86400),
-  durationSeconds: z.number().min(1).max(86400),
-  completed: z.boolean(),
 });
 
 export const examSubmissionSchema = z.object({

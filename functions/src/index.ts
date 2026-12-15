@@ -217,6 +217,7 @@ export * from "./users/profile.js";
 export * from "./courses/catalogue.js";
 export * from "./enrollments/enrollment.js";
 export * from "./progress/progress.js";
+export * from "./progress/myLearning.js";
 export * from "./exams/exams.js";
 export * from "./certificates/certificates.js";
 export * from "./payments/razorpay.js";

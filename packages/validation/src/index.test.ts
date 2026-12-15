@@ -41,13 +41,17 @@ describe("shared request validation", () => {
       isPaid: true,
       status: "published",
     }).success).toBe(true);
-    expect(progressSchema.safeParse({
+    const parsedProgress = progressSchema.safeParse({
       courseId: "course-1",
       lessonId: "lesson-1",
       positionSeconds: 20,
       durationSeconds: 100,
-      completed: false,
-    }).success).toBe(true);
+      completed: true,
+    });
+    expect(parsedProgress.success).toBe(true);
+    if (parsedProgress.success) {
+      expect(parsedProgress.data).toEqual({ courseId: "course-1", lessonId: "lesson-1", positionSeconds: 20 });
+    }
     expect(examSubmissionSchema.safeParse({
       examId: "exam-1",
       attemptId: "attempt-1",
